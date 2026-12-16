@@ -36,7 +36,7 @@ in
       };
 
     homeManager.jonas =
-      { pkgs, ... }:
+      { pkgs, lib, ... }:
       {
         imports = with config.flake.modules.homeManager; [
           shell
@@ -54,8 +54,35 @@ in
           ];
         };
 
-        programs.git.settings.user = identity;
-        programs.gh.gitCredentialHelper.enable = true;
+        programs.git = {
+          lfs.enable = true;
+          ignores = [
+            "**/.claude/settings.local.json"
+            "**/.claude/.cc-writes/"
+          ];
+          settings = {
+            user = identity;
+            safe.directory = "*";
+          };
+        };
+
+        programs.gh = {
+          gitCredentialHelper.enable = true;
+          settings = {
+            git_protocol = "https";
+            aliases.co = "pr checkout";
+          };
+        };
+
+        home.sessionPath = [
+          "$HOME/.cargo/bin" # rustup's proxies (rustc, cargo, …) and `cargo install`s
+          "$HOME/.local/bin"
+        ];
+
+        # Unlock the SSH key (git and jj signing, remotes) from the login keychain.
+        programs.zsh.initContent = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin ''
+          ssh-add --apple-load-keychain -q 2>/dev/null
+        '';
 
         programs.jujutsu = {
           enable = true;
