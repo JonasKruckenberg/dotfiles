@@ -22,5 +22,8 @@ _: {
         "zoom"
       ];
     };
+
+    # Homebrew's LLVM is keg-only; its clang and tools go ahead of Apple's, as before.
+    home-manager.sharedModules = [ { home.sessionPath = [ "/opt/homebrew/opt/llvm@21/bin" ]; } ];
   };
 }
