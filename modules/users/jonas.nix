@@ -45,7 +45,7 @@ in
 
         home = {
           username = name;
-          homeDirectory = if pkgs.stdenv.isDarwin then "/Users/${name}" else "/home/${name}";
+          homeDirectory = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${name}" else "/home/${name}";
           stateVersion = "25.11";
           packages = with pkgs; [
             croc

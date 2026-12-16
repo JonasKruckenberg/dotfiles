@@ -1,7 +1,10 @@
 { inputs, ... }:
 let
   common = {
-    nix.settings.experimental-features = "nix-command flakes";
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     nix.channel.enable = false;
     nix.gc.automatic = true;
     nixpkgs.config.allowUnfree = true;
