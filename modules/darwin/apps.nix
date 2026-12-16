@@ -14,7 +14,6 @@ _: {
       casks = [
         "docker-desktop"
         "firefox"
-        "google-chrome"
         "slack"
         "tailscale-app"
         "tinyhand"
