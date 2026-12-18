@@ -2,7 +2,7 @@
 {
   # Personal MacBook Pro. Deploys itself: every hour it switches to main (darwin/auto-upgrade.nix).
   # First install, after Determinate Nix:
-  #   sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake github:JonasKruckenberg/nix#kilbride
+  #   sudo nix run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake github:JonasKruckenberg/dotfiles#kilbride
   flake.darwinConfigurations.kilbride = inputs.nix-darwin.lib.darwinSystem {
     modules = [ config.flake.modules.darwin.kilbride ];
   };
