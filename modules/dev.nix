@@ -5,7 +5,10 @@ _: {
     {
       programs.git.enable = true;
       programs.gh.enable = true;
+      programs.direnv.enable = true;
       home.packages = with pkgs; [
+        nil
+        nixfmt
         rustup
         rustPlatform.bindgenHook
       ];

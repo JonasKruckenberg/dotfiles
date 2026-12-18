@@ -28,7 +28,7 @@ in
         users.knownUsers = [ name ];
         users.users.${name} = {
           shell = pkgs.zsh;
-          uid = 1001;
+          uid = 501; # the first account macOS creates, on both MacBooks
           home = "/Users/${name}";
         };
         system.primaryUser = name;

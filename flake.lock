@@ -59,6 +59,23 @@
         "type": "github"
       }
     },
+    "brew-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795051546,
+        "narHash": "sha256-8qp8StbMuOtXNqnfLa2ABjB+pIdHJBax5LJCs2eMhKQ=",
+        "owner": "Homebrew",
+        "repo": "brew",
+        "rev": "3e47189a707c739ee1278a28a3b845f5834574e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Homebrew",
+        "ref": "7.0.15",
+        "repo": "brew",
+        "type": "github"
+      }
+    },
     "codevitals": {
       "inputs": {
         "crane": "crane",
@@ -266,6 +283,22 @@
         "type": "github"
       }
     },
+    "homebrew-ampcode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797582767,
+        "narHash": "sha256-pk+54q/93VrVYgjFRuf7Xfv3mJE1mrLKmH0OnmOEyiU=",
+        "owner": "ampcode",
+        "repo": "homebrew-tap",
+        "rev": "fa3d2095155dd4ea254e0bcb309c8d1ec0216fed",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ampcode",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -321,6 +354,24 @@
         "owner": "nix-darwin",
         "ref": "nix-darwin-26.11",
         "repo": "nix-darwin",
+        "type": "github"
+      }
+    },
+    "nix-homebrew": {
+      "inputs": {
+        "brew-src": "brew-src"
+      },
+      "locked": {
+        "lastModified": 1795755327,
+        "narHash": "sha256-qpfNQ5tFivEE9t7CsQcir3FTCr6zYji53YS9pm3AzyA=",
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
+        "rev": "b279e781fbfede43b2b20e7278cf3c5312ca3301",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zhaofengli",
+        "repo": "nix-homebrew",
         "type": "github"
       }
     },
@@ -423,8 +474,10 @@
         "determinate": "determinate",
         "flake-parts": "flake-parts_2",
         "home-manager": "home-manager",
+        "homebrew-ampcode": "homebrew-ampcode",
         "import-tree": "import-tree",
         "nix-darwin": "nix-darwin",
+        "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_3",
         "treefmt-nix": "treefmt-nix"
       }
