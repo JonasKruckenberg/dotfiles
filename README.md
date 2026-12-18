@@ -1,4 +1,4 @@
-# nix
+# dotfiles
 
 One flake, every machine. Layout follows the [dendritic pattern](https://github.com/mightyiam/dendritic):
 each file in `modules/` is a flake-parts module that publishes one feature into
