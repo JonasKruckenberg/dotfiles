@@ -10,6 +10,8 @@ let
     nixpkgs.config.allowUnfree = true;
     home-manager.useGlobalPkgs = true;
     home-manager.useUserPackages = true;
+    # Dotfiles written by hand before home-manager are kept as *.hm-bak, not a failed switch.
+    home-manager.backupFileExtension = "hm-bak";
   };
 in
 {
@@ -31,6 +33,8 @@ in
         inputs.home-manager.darwinModules.home-manager
         common
       ];
+      # The commit a generation was built from, in `darwin-version`.
+      system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
     };
   };
 }

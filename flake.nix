@@ -18,6 +18,13 @@
     # `follows`: its module is meant to be used with the nixpkgs it was tested against.
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
 
+    # Pins Homebrew itself and its third-party taps; see modules/darwin/homebrew.nix.
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew";
+    homebrew-ampcode = {
+      url = "github:ampcode/homebrew-tap";
+      flake = false;
+    };
+
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
 
