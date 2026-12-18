@@ -13,7 +13,7 @@ _: {
         script = ''
           echo "== $(date -u +%FT%TZ)"
           exec darwin-rebuild switch --refresh \
-            --flake github:JonasKruckenberg/nix#${config.networking.hostName}
+            --flake github:JonasKruckenberg/dotfiles#${config.networking.hostName}
         '';
         serviceConfig = {
           StartInterval = 3600;

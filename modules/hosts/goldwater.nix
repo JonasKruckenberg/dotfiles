@@ -1,7 +1,7 @@
 { inputs, config, ... }:
 {
   # Private MacBook. Apply with:
-  #   sudo darwin-rebuild switch --flake github:JonasKruckenberg/nix#goldwater
+  #   sudo darwin-rebuild switch --flake github:JonasKruckenberg/dotfiles#goldwater
   flake.darwinConfigurations.goldwater = inputs.nix-darwin.lib.darwinSystem {
     modules = [ config.flake.modules.darwin.goldwater ];
   };
