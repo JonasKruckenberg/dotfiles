@@ -93,7 +93,7 @@ in
       # switches into a broken generation.
       system.autoUpgrade = {
         enable = true;
-        flake = "github:JonasKruckenberg/nix#ardmore";
+        flake = "github:JonasKruckenberg/dotfiles#ardmore";
         flags = [ "--impure" ]; # firmware from the ESP, see hardware.asahi above
         dates = "hourly";
       };

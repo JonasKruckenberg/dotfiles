@@ -13,6 +13,7 @@ _: {
         gnumake
         gnused
         libtool
+        openssl
         pkg-config
         sccache
         lcov
@@ -22,6 +23,8 @@ _: {
         nodejs
         uv
         wasmtime
+        wasm-tools
+        fermyon-spin
         redis
         duckdb
 
@@ -51,5 +54,10 @@ _: {
         tokei
         wasm-pack
       ];
+
+      home.sessionVariables = {
+        NIX_BUILD_SHELL = "zsh";
+        PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
+      };
     };
 }
