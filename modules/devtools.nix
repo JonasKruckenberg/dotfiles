@@ -4,7 +4,25 @@ _: {
   # stay with rustup (from `dev`).
   flake.modules.homeManager.devtools =
     { pkgs, ... }:
+    let
+      # Every cargo build on the machine shares one compiler cache. sccache's server outlives the
+      # shell that starts it and keeps that shell's TMPDIR; terminals with per-session TMPDIRs
+      # that get deleted break every later compile, so server and compiles get one that lasts.
+      # SCCACHE_BASEDIRS strips checkout and target paths from cache keys, so clones share hits.
+      sccacheRustc = pkgs.writeShellScript "sccache-rustc" ''
+        export TMPDIR="$HOME/Library/Caches/sccache-tmp"
+        mkdir -p "$TMPDIR"
+        export SCCACHE_BASEDIRS="$HOME"
+        exec ${pkgs.sccache}/bin/sccache "$@"
+      '';
+    in
     {
+      # An existing hand-written ~/.cargo/config.toml is kept as config.toml.hm-bak.
+      home.file.".cargo/config.toml".text = ''
+        [build]
+        rustc-wrapper = "${sccacheRustc}"
+      '';
+
       home.packages = with pkgs; [
         # Build tooling; coreutils, gnused and gnumake shadow the BSD versions on PATH.
         automake
